@@ -10,3 +10,34 @@
   font-weight: bold;
   font-style: normal;
 }
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #808080; 
+  padding: 15px 35px;
+}
+
+.logo {
+    color: #F4E9C8;
+    text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    transition: transform 0.2s ease-out;
+    font-size: 3.5rem;
+}
+.logo:hover {
+    text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
+}
+.menuBtn {
+    color: #F4E9C8;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    transition: transform 0.3s ease-out;
+    font-size: 3rem;
+}
+.menuBtn:hover {
+   transform: translateY(-2px) scale(1.05);
+   color: #ffaf6a;
+   text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+   
+}
