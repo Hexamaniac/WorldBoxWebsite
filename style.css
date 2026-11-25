@@ -3,7 +3,6 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'nevis', sans-serif;
-  font-size: clamp(0.875rem, 0.4vw + 0.75rem, 1.125rem);
 }
 @font-face {
   font-family: 'nevis';
@@ -11,35 +10,41 @@
   font-weight: bold;
   font-style: normal;
 }
+.navmenu {
+  position: sticky; /* Moves with you as you scroll */
+  top: 0; /* Sticks to the very top edge of the screen */
+  z-index: 100; /* Keeps the navbar and divider above all page sections */
+}
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #808080; 
-  padding: 1rem;
+  background-color: #353535; 
+  padding: 0.5rem 2.5rem;
+  min-width: 0;
 }
 
 .logo {
     color: #ffffff;
-    text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 3px 3px 2px rgba(0, 0, 0, 0.5);
     text-decoration: none;
     transition: transform 0.2s ease-out;
-    font-size: 3.5rem;
+    font-size: 2.75rem;
 }
 .logo:hover {
     text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
 }
 .menuBtn {
-    color: #F4E9C8;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
     text-decoration: none;
     transition: transform 0.3s ease-out;
-    font-size: 3rem;
+    font-size: 2rem;
 }
 .menuBtn:hover {
    transform: translateY(-2px) scale(1.05);
    color: #ffaf6a;
-   text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+   text-shadow: 4px 4px 3px rgba(0, 0, 0, 0.5);
    
 }
 .banner{
@@ -51,3 +56,21 @@ overflow: hidden; /* Clips the feathered edges */
   object-fit: cover; /* Crops edges so the image doesn't look squished */
   display: block;    
 }
+
+.divider {
+  display: block; /* Removes the tiny blank gap browsers add under inline images */
+  width: 100%;
+  height: auto; /* Controls the vertical thickness of the divider */
+  object-fit: fill; /* Stretches the PNG horizontally without cropping */
+  
+  /* Overlap controls */
+  position: relative; /* Required for z-index to work */
+  z-index: 10; /* Forces the PNG to sit on top of both sections */
+  margin-top: -20px; /* Pulls the PNG up over the bottom of the top section */
+  margin-bottom: -40px; /* Pulls the bottom section up under the PNG */
+  pointer-events: none; /* Lets users click buttons/links underneath transparent areas */
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
