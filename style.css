@@ -92,7 +92,6 @@
     border: 0.1rem solid #BF6F27;
     cursor: pointer;
     z-index: 5;
-    transition: 0.3s;
     overflow: hidden;
     transition: 0.3s ease-out;
     box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.5);
@@ -100,9 +99,9 @@
 }
 
 .getBtn:hover {
-    background: whitesmoke;
+    background: #d4bba5;
     color: black;
-    border: 0.1rem solid darkgray;
+    border: 0.1rem solid #c0afa1;
     transform: translate(-50%, -50%) scale(1.08);
     box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.5);
 
@@ -115,11 +114,40 @@
     left: -100%;
     width: 50%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.5);
     transform: skewX(-20deg);
-    transition: 1s;
+    transition: 0.5s;
 }
 
 .getBtn:hover::after {
     left: 150%;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background: #202020;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background-image: 
+        radial-gradient(#D98A45 2px, transparent 2px),
+        radial-gradient(#BF6F27 2px, transparent 2px);
+    background-size: 60px 60px, 90px 90px;
+    animation: rain 15s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes rain {
+    from {
+        transform: translateY(-100px);
+    }
+    to {
+        transform: translateY(500px);
+    }
 }
