@@ -29,29 +29,58 @@
 
 .logo {
     color: #ffffff;
-    text-shadow: 0.1875rem 0.1875rem 0.125rem rgba(0, 0, 0, 0.5);
+    text-shadow: 0.125rem 0.125rem 0.125rem rgba(0, 0, 0, 0.5);
     text-decoration: none;
     transition: transform 0.2s ease-out;
     font-size: 2.75rem;
+     transition: text-shadow 0.3s ease-out;
 }
 
 .logo:hover {
-    text-shadow: 0.3125rem 0.3125rem 0.3125rem rgba(0, 0, 0, 0.5);
+    text-shadow: 
+        0 0 0.5rem rgba(255, 255, 255, 0.4),
+        0.25rem 0.25rem 0.1875rem rgba(0, 0, 0, 0.5);
 }
 
 .menuBtn {
+    position: relative;
+    display: inline-block;
     color: #ffffff;
     text-shadow: 0.125rem 0.125rem 0.125rem rgba(0, 0, 0, 0.5);
     text-decoration: none;
-    transition: transform 0.3s ease-out;
+    transition: transform 0.3s ease-out, color 0.3s ease-out, text-shadow 0.3s ease-out;
     font-size: 2rem;
+}
+
+.menuBtn::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 0.1875rem;
+    bottom: -0.25rem;
+    left: 0;
+    background-color: #ffaf6a;
+    box-shadow: 
+        0 0 0.4rem rgba(255, 175, 106, 0.45),
+        0.125rem 0.125rem 0.125rem rgba(0, 0, 0, 0.5);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
 }
 
 .menuBtn:hover {
     transform: translateY(-0.125rem) scale(1.05);
     color: #ffaf6a;
-    text-shadow: 0.25rem 0.25rem 0.1875rem rgba(0, 0, 0, 0.5);
+    text-shadow: 
+        0 0 0.5rem rgba(255, 175, 106, 0.4),
+        0.25rem 0.25rem 0.1875rem rgba(0, 0, 0, 0.5);
 }
+
+.menuBtn:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
 
 .divider {
     display: block;
@@ -93,17 +122,21 @@
     cursor: pointer;
     z-index: 5;
     overflow: hidden;
-    transition: 0.3s ease-out;
+    transition: transform 0.3s ease-out, color 0.3s ease-out, box-shadow 0.3s ease-out;
     box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.5);
 
 }
 
 .getBtn:hover {
-    background: #d4bba5;
+    background: #ececec;
     color: black;
     border: 0.1rem solid #c0afa1;
     transform: translate(-50%, -50%) scale(1.08);
-    box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.5);
+    box-shadow: 
+    0 0 0.4rem rgba(255, 175, 106, 0.45),
+    0 0.6rem 1.2rem rgba(0, 0, 0, 0.5);
+    
+
 
 }
 
@@ -127,7 +160,7 @@
     position: fixed;
     inset: 0;
     background: #202020;
-    z-index: -1;
+    z-index: -10;
     overflow: hidden;
 }
 
@@ -135,7 +168,7 @@
     content: "";
     position: absolute;
     inset: -50%;
-    background-image: radial-gradient(#D98A45 2px, transparent 2px);
+    background-image: radial-gradient(#D98A45 2px, transparent 4px);
     background-size: 60px 60px, 90px 90px;
     animation: 
         rain 15s linear infinite,
