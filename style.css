@@ -135,11 +135,11 @@
     content: "";
     position: absolute;
     inset: -50%;
-    background-image: 
-        radial-gradient(#D98A45 2px, transparent 2px),
-        radial-gradient(#BF6F27 2px, transparent 2px);
+    background-image: radial-gradient(#D98A45 2px, transparent 2px);
     background-size: 60px 60px, 90px 90px;
-    animation: rain 15s linear infinite;
+    animation: 
+        rain 15s linear infinite,
+        pulse 4s ease-in-out infinite alternate;
     opacity: 0.5;
 }
 
@@ -149,5 +149,16 @@
     }
     to {
         transform: translateY(500px);
+    }
+}
+
+@keyframes pulse {
+    from {
+        scale: 1;
+        opacity: 0.25;
+    }
+    to {
+        scale: 1.02;
+        opacity: 0.85;
     }
 }
