@@ -38,7 +38,7 @@
 
 .logo:hover {
     text-shadow: 
-        0 0 0.5rem rgba(255, 255, 255, 0.4),
+        0 0 0.75rem rgba(255, 255, 255, 0.5),
         0.25rem 0.25rem 0.1875rem rgba(0, 0, 0, 0.5);
 }
 
@@ -99,13 +99,26 @@
 .banner {
     position: relative;
     overflow: hidden;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.2);
 }
 
-.banner img {
+.mainBanner {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.logoBanner {
+    width: 22.5rem;
+    height: 22.5rem;
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0px 0.6rem 1rem rgba(0, 0, 0, 1));
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
 .getBtn {
