@@ -1,3 +1,4 @@
+/* Universal Setup */
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +12,7 @@
     font-weight: bold;
     font-style: normal;
 }
-
+/* Navbar */
 .navbarContainer {
     position: sticky;
     top: 0;
@@ -95,7 +96,7 @@
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }
-
+/* Banner */
 .banner {
     position: relative;
     overflow: hidden;
@@ -168,7 +169,7 @@
 .getBtn:hover::after {
     left: 150%;
 }
-
+/* Background */
 .background {
     position: fixed;
     inset: 0;
